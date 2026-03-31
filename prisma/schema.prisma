@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id            String     @id @default(uuid())
+  name          String     @unique // 英文名 e.g. "PLASTIC"
+  nameZh        String     // 中文名 e.g. "塑料"
+  description   String     @default("")
+  descriptionEn String     @default("")
+  bgColor       String     @default("#ffffff")
+  texture       String     @default("")
+  image         String     @default("")
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  materials     Material[]
+}
+
+model Material {
+  id                    String   @id @default(uuid())
+  name                  String   @unique // 英文名 e.g. "ACRYLIC"
+  nameZh                String   // 中文名 e.g. "亚克力(PMMA)"
+  categoryId            String
+  category              Category @relation(fields: [categoryId], references: [id])
+  description           String   @default("")
+  descriptionEn         String   @default("")
+  bgColor               String   @default("#ffffff")
+  textureGradient       String   @default("")
+  inStock               Boolean  @default(true)
+  // 复杂嵌套数据以 JSON 字符串存储
+  characteristics       String   @default("{}") // JSON
+  technicalParameters   String   @default("{}") // JSON
+  customProcessSections String   @default("[]") // JSON
+  applicationScenarios  String   @default("[]") // JSON
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  images                MaterialImage[]
+}
+
+model MaterialImage {
+  id         String   @id @default(uuid())
+  path       String   // 图片路径 e.g. "/uploads/materials/xxx.jpg"
+  materialId String
+  material   Material @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+}
