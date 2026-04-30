@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# MaterialLab · 材料样本册
 
-## Getting Started
+> 一份关于材料的样本册 —— 收录材料的物理参数、纹理表现、加工工艺与典型应用场景。
 
-First, run the development server:
+MaterialLab 是一个面向设计师与工程师的编辑式材料档案库（editorial material archive）。它把原本散落在样品册、PDF 和供应商网站里的材料知识，整理成可检索、可对比、可深读的结构化数据，并以"出版物"而非"电商列表"的方式呈现。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 这是什么
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+不是商城，也不是常规 CMS。MaterialLab 想要回答的是这样一类问题：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- 这种材料长什么样？纹理、颜色、半透明度。
+- 它有哪些可量化的参数？密度、硬度、耐温、耐候、加工尺寸……
+- 它能怎么被加工？激光、CNC、注塑、热弯、丝印、UV 印刷。
+- 它适合用在哪里？产品外壳、空间装置、展陈、灯光、家居。
 
-## Learn More
+每一种材料都被组织成一份"样本卡"，结构稳定、可对比，但留有自由叙述的余地。
 
-To learn more about Next.js, take a look at the following resources:
+## 内容结构
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+核心数据围绕三个对象展开：
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Category 分类** —— 一级聚合，如"塑料 / 金属 / 木材 / 玻璃 / 复合材料"，带中英文双名、简介与封面纹理。
+- **Material 材料** —— 隶属于某个分类。每条材料包含：
+  - 中英文双语名称与描述
+  - **特性 (characteristics)**：要点式的性质标签
+  - **技术参数 (technicalParameters)**：可量化的参数表
+  - **工艺章节 (customProcessSections)**：自由编排的加工方式叙述
+  - **应用场景 (applicationScenarios)**：典型用例
+  - **纹理 (textureGradient)**：用于视觉呈现的色彩与纹理描述
+- **MaterialImage 图片** —— 每种材料可挂载多张图片，按顺序排列。
 
-## Deploy on Vercel
+复杂嵌套字段以 JSON 形式存储，使内容形态不会被关系表的扁平结构反向约束。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 站点视觉
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+界面采用编辑式 / 杂志风格：
+
+- 衬线大字标题 + 等宽副标 + 现代无衬线正文 的三声部
+- 纸面米色 `#f4f1ea` 配油墨黑 `#1a1916`，主色为低饱和的赭红 `#b8533a`
+- 颗粒纹理叠层、印刷套色条、十字定位标、纵向 specimen 标签等"印刷品"装饰
+- 滚动驱动的渐入揭示动画，hero 区有定制 reveal 节奏
+
+整体观感更接近纸质 lookbook，而不是后台管理界面。
+
+## 主要功能
+
+- **首页 Index** —— 编辑式 hero + 分类卡片网格，展示分类数、材料数与最近更新时间
+- **分类页** —— 进入某个分类，浏览其下所有材料的索引
+- **材料详情页** —— 完整呈现一种材料的图片画廊（Lightbox 大图查看）、特性、参数、工艺章节与应用场景
+- **站内搜索** —— 首页内联搜索面板，支持 `/` 唤起、键盘上下选择、Enter 跳转，匹配中英文名与描述
+- **管理后台** —— 受密码保护的 `/admin`，用于增删改查分类与材料、上传图片、维护各结构化字段
+- **数据导出** —— 一键导出当前数据库中的全部内容
+- **响应式版面** —— 桌面端为多栏编辑式版式，向下兼容到移动端单列阅读
+
+## 适合谁用
+
+- 工业 / 产品设计团队，需要一份内部统一的材料知识底稿
+- 空间、展陈、舞美设计工作室，需要在项目早期快速比对材料表现
+- 设计教育者，需要一个比 PPT 更结构化、比 Notion 更具阅读感的材料档案
+- 喜欢"把工具做成一本书"的人
+
+## 状态
+
+这是一个长期演进中的项目，内容会随实际项目积累不断扩充。结构上的稳定性优先于功能的丰富性 —— 我们更在意一种材料三年后还能被找到、被对比、被引用，而不是这周加了多少花哨的交互。
