@@ -1,5 +1,7 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // native = 当前构建机；其余覆盖常见 Linux 服务器（宝塔 / Debian / Ubuntu / CentOS / Alpine）
+  binaryTargets = ["native", "debian-openssl-3.0.x", "debian-openssl-1.1.x", "rhel-openssl-3.0.x", "rhel-openssl-1.1.x", "linux-musl-openssl-3.0.x"]
 }
 
 datasource db {
@@ -13,7 +15,6 @@ model Category {
   nameZh        String     // 中文名 e.g. "塑料"
   description   String     @default("")
   descriptionEn String     @default("")
-  bgColor       String     @default("#ffffff")
   texture       String     @default("")
   image         String     @default("")
   createdAt     DateTime   @default(now())
@@ -29,9 +30,7 @@ model Material {
   category              Category @relation(fields: [categoryId], references: [id])
   description           String   @default("")
   descriptionEn         String   @default("")
-  bgColor               String   @default("#ffffff")
   textureGradient       String   @default("")
-  inStock               Boolean  @default(true)
   // 复杂嵌套数据以 JSON 字符串存储
   characteristics       String   @default("{}") // JSON
   technicalParameters   String   @default("{}") // JSON

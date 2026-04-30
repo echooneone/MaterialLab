@@ -33,7 +33,6 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
         ...(body.nameZh && { nameZh: body.nameZh }),
         ...(body.description !== undefined && { description: body.description }),
         ...(body.descriptionEn !== undefined && { descriptionEn: body.descriptionEn }),
-        ...(body.bgColor && { bgColor: body.bgColor }),
         ...(body.texture !== undefined && { texture: body.texture }),
         ...(body.image !== undefined && { image: body.image }),
       },

@@ -5,7 +5,6 @@ export interface Category {
   nameZh: string;
   description: string;
   descriptionEn: string;
-  bgColor: string;
   texture: string;
   image: string;
   createdAt: string;
@@ -48,12 +47,28 @@ export interface TechnicalParameterItem {
 }
 
 // 工艺段落
+// displayType 控制此 block 在详情页中的呈现方式：
+//   paragraph (默认)：每条 content 渲染为一段
+//   list      ：渲染为无序列表
+//   ordered   ：渲染为有序列表
+//   table     ：将 content 解析为表格行 (使用 " | " 分隔列)
+//   quote     ：引用块
+//   note      ：着重提示框
+export type ProcessDisplayType =
+  | "paragraph"
+  | "list"
+  | "ordered"
+  | "table"
+  | "quote"
+  | "note";
+
 export interface ProcessContent {
   type: string;
   title: string;
   titleEn: string;
   content: string[];
   contentEn: string[];
+  displayType?: ProcessDisplayType;
 }
 
 export interface ProcessSection {
@@ -80,9 +95,7 @@ export interface Material {
   category?: Category;
   description: string;
   descriptionEn: string;
-  bgColor: string;
   textureGradient: string;
-  inStock: boolean;
   characteristics: { items: CharacteristicItem[] };
   technicalParameters: { items: TechnicalParameterItem[] };
   customProcessSections: ProcessSection[];

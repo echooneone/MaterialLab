@@ -1,0 +1,8 @@
+import { NextRequest, NextResponse } from "next/server";
+import { AUTH_COOKIE, verifyToken } from "@/lib/auth";
+
+export async function GET(req: NextRequest) {
+  const token = req.cookies.get(AUTH_COOKIE)?.value;
+  const ok = await verifyToken(token).catch(() => false);
+  return NextResponse.json({ authenticated: ok });
+}

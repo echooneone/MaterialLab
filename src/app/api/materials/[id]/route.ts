@@ -44,9 +44,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     if (body.categoryId !== undefined) data.categoryId = body.categoryId;
     if (body.description !== undefined) data.description = body.description;
     if (body.descriptionEn !== undefined) data.descriptionEn = body.descriptionEn;
-    if (body.bgColor !== undefined) data.bgColor = body.bgColor;
     if (body.textureGradient !== undefined) data.textureGradient = body.textureGradient;
-    if (body.inStock !== undefined) data.inStock = body.inStock;
     if (body.characteristics !== undefined) data.characteristics = JSON.stringify(body.characteristics);
     if (body.technicalParameters !== undefined) data.technicalParameters = JSON.stringify(body.technicalParameters);
     if (body.customProcessSections !== undefined) data.customProcessSections = JSON.stringify(body.customProcessSections);

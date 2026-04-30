@@ -25,7 +25,6 @@ export async function POST(request: NextRequest) {
         nameZh: body.nameZh,
         description: body.description || "",
         descriptionEn: body.descriptionEn || "",
-        bgColor: body.bgColor || "#ffffff",
         texture: body.texture || "",
         image: body.image || "",
       },

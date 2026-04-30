@@ -27,7 +27,6 @@ interface OldCategory {
   nameZh: string;
   description?: string;
   descriptionEn?: string;
-  bgColor?: string;
   texture?: string;
   image?: string;
   materials?: unknown[];
@@ -42,9 +41,7 @@ interface OldMaterial {
   description?: string;
   descriptionEn?: string;
   images?: string[];
-  bgColor?: string;
   textureGradient?: string;
-  inStock?: boolean;
   characteristics?: unknown;
   technicalParameters?: unknown;
   customProcessSections?: unknown;
@@ -116,7 +113,6 @@ async function main() {
         nameZh: oldCat.nameZh || "",
         description: oldCat.description || "",
         descriptionEn: oldCat.descriptionEn || "",
-        bgColor: oldCat.bgColor || "#ffffff",
         texture: oldCat.texture || "",
         image: oldCat.image || "",
       },
@@ -124,7 +120,6 @@ async function main() {
         nameZh: oldCat.nameZh || "",
         description: oldCat.description || "",
         descriptionEn: oldCat.descriptionEn || "",
-        bgColor: oldCat.bgColor || "#ffffff",
         texture: oldCat.texture || "",
         image: oldCat.image || "",
       },
@@ -152,9 +147,7 @@ async function main() {
         categoryId: newCategoryId,
         description: oldMat.description || "",
         descriptionEn: oldMat.descriptionEn || "",
-        bgColor: oldMat.bgColor || "#ffffff",
         textureGradient: oldMat.textureGradient || "",
-        inStock: oldMat.inStock ?? true,
         characteristics: JSON.stringify(oldMat.characteristics || {}),
         technicalParameters: JSON.stringify(oldMat.technicalParameters || {}),
         customProcessSections: JSON.stringify(oldMat.customProcessSections || []),
@@ -165,9 +158,7 @@ async function main() {
         categoryId: newCategoryId,
         description: oldMat.description || "",
         descriptionEn: oldMat.descriptionEn || "",
-        bgColor: oldMat.bgColor || "#ffffff",
         textureGradient: oldMat.textureGradient || "",
-        inStock: oldMat.inStock ?? true,
         characteristics: JSON.stringify(oldMat.characteristics || {}),
         technicalParameters: JSON.stringify(oldMat.technicalParameters || {}),
         customProcessSections: JSON.stringify(oldMat.customProcessSections || []),
